@@ -13,9 +13,9 @@ To update the QA handbook, edit `cloud-sync/case-catalog.json`, then run:
 node cloud-sync/build-cases.mjs
 ```
 
-The builder validates stable IDs and required fields, derives counts from the case list, and generates a standalone HTML page. Keep existing IDs when editing or extending coverage. Historical results are macOS evidence from build 529, not results of a new execution or of Windows. New cases stay unexecuted until supported by actual evidence.
+The builder validates stable IDs and required fields, derives counts from the case list, and generates a standalone HTML page. Keep existing IDs when editing or extending coverage. The public handbook describes prerequisites, steps and expected behavior; it does not display execution statuses or historical results.
 
-The page exports the currently filtered cases as a UTF-8 CSV: one row per branch, with blank execution fields and a fresh `未执行` result (explicitly excluded cases remain skipped). The platform selector labels that run; cross-device and platform-specific branches still require their documented fixture conditions. All account credentials and machine-specific setup remain outside this public site.
+The page exports the currently filtered cases as a UTF-8 CSV: one row per branch, with expected behavior and blank execution fields; no historical or prefilled execution status is included. The platform selector labels that run; cross-device and platform-specific branches still require their documented fixture conditions. All account credentials and machine-specific setup remain outside this public site.
 
 ### 删除后恢复回归
 
