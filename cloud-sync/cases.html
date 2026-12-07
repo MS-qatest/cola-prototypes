@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cola 2.0.0.529 云同步与 onboarding 人工测试：逐项用例、当前覆盖状态和剩余场景。">
+<title>Cola · 同步测试用例与进度</title>
+<style>
+:root{--bg:#f4f6f7;--ink:#243d35;--muted:#64756e;--line:#dce5df;--green:#286a50;--soft:#edf5ef;--red:#a13f35;--sand:#fff4df;--amber:#8d6027}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:150px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main,header,footer,.toolbar-inner{max-width:1200px;margin:auto;padding:0 28px}header{padding-top:36px;padding-bottom:20px}a{color:var(--green);text-underline-offset:3px}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #759c85;outline-offset:3px}.eyebrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1px}.eyebrow a{margin-left:auto;letter-spacing:0}h1{font-size:34px;line-height:1.25;letter-spacing:-1px;margin:18px 0 10px}h2{font-size:22px;margin:0}h3{font-size:16px;margin:0}.intro{color:var(--muted);margin:0}.status-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:22px 0 14px}.stat{padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--muted);text-align:left}.stat strong{font-size:27px;display:block;color:var(--ink);line-height:1.3}.stat[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.stat[data-status=failed] strong{color:var(--red)}.stat[data-status=todo] strong,.stat[data-status=partial] strong{color:var(--amber)}.scope-note{font-size:13px;color:var(--muted);margin:0 0 14px}.notice{border-left:3px solid var(--red);padding:12px 16px;background:#fff0ed;border-radius:0 8px 8px 0;margin:15px 0}.notice p{margin:4px 0 0}.notice a{color:var(--red)}.toolbar{position:sticky;top:0;z-index:2;background:#f4f6f7f5;backdrop-filter:blur(12px);border-block:1px solid var(--line)}.toolbar-inner{padding-top:10px;padding-bottom:10px}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}select,input,.remaining,.reset{border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:#fff;color:var(--ink)}input{min-width:150px;flex:1}select{max-width:100%}.remaining[aria-pressed=true]{background:var(--green);color:white}.jump{display:flex;gap:18px;margin-top:9px;overflow:auto;white-space:nowrap;font-size:13px}.jump a{text-decoration:none}.count{font-size:13px;color:var(--muted);margin:17px 0}.mapping{background:white;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}.mapping summary{cursor:pointer;font-weight:600}.mapping p{color:var(--muted);font-size:13px}.group-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.group-button{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fafcfb;color:var(--ink);text-align:left}.group-button:hover{background:var(--soft)}.group-button small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.section{margin-bottom:24px;scroll-margin-top:150px}.section-head{display:flex;gap:16px;align-items:baseline;justify-content:space-between;margin-bottom:11px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.section-head a{font-size:13px;white-space:nowrap}.case{background:white;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;scroll-margin-top:150px}.case[open]{border-color:#acc5b5}.case[data-status=failed]{border-left:4px solid var(--red)}.case summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr auto 16px;gap:12px;align-items:center;padding:13px 16px}.case summary::-webkit-details-marker{display:none}.case summary:after{content:'＋';color:var(--muted)}.case[open] summary:after{content:'−'}.case-id{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted)}.case-title{font-weight:600}.case-title small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}.badge{display:inline-block;border-radius:5px;padding:3px 8px;font-size:12px;white-space:nowrap}.passed{background:var(--soft);color:var(--green)}.partial,.todo{background:var(--sand);color:var(--amber)}.failed{background:#ffebe7;color:var(--red)}.skipped{background:#eef0f2;color:#68717c}.detail{border-top:1px solid #edf0ee;padding:14px 20px 17px 76px;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}.detail h4{font-size:12px;color:var(--muted);font-weight:500;margin:0 0 4px}.detail p{margin:0;font-size:14px}.detail .result{grid-column:1/-1}.evidence{font-size:12px!important;color:var(--muted);overflow-wrap:anywhere;margin-top:8px!important}.empty{text-align:center;padding:40px;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:10px}.footnotes{background:#edf2ef;padding:17px 20px;border-radius:10px;margin:30px 0 18px}.footnotes p{margin:4px 0;font-size:13px;color:#557064}footer{padding-top:8px;padding-bottom:30px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:700px){main,header,footer,.toolbar-inner{padding-left:16px;padding-right:16px}header{padding-top:24px}h1{font-size:27px}.eyebrow a{margin-left:0}.status-grid{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:10px}.stat strong{font-size:24px}.group-grid{grid-template-columns:1fr}.case summary{grid-template-columns:37px 1fr 14px;gap:8px;padding:12px}.case summary .badge{grid-column:2;justify-self:start}.case summary:after{grid-column:3;grid-row:1}.detail{padding:13px 16px;grid-template-columns:1fr}.detail .result{grid-column:1}.section-head{align-items:start}.section-head a{white-space:normal;min-width:56px}.controls{gap:7px}select{width:100%}.jump{gap:14px}.notice{font-size:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.toolbar,.controls,.status-grid,.mapping{display:none}.case{break-inside:avoid}body{background:white}.detail{display:grid}.section{scroll-margin-top:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">COLA · 人工测试记录 <span>2.0.0.529 · 生产环境 · macOS</span><a href="./index.html">查看横向流程图 ↗</a></div>
+ <h1>同步测试，测到哪一步了？</h1>
+ <p class="intro">A–D 对应原流程图，E 展开跨流程与边界。每个用例只计一次，状态以实际执行记录为准。</p>
+ <div class="status-grid" id="stats" aria-label="按测试状态筛选"></div>
+ <p class="scope-note">更新：2026-12-07。本页首次为原流程及边界逐项编号；此前所说的“9 组”是主题分组，不是 9 个用例。计数由下方清单自动汇总。</p>
+ <div class="notice"><strong>本地数据不能被删除或覆盖丢失。</strong><p><a href="#B07">B07 关闭同步覆盖本地</a>、<a href="#B08">B08 暂不同步仍开启</a>已复现，待修复复测。有备份也不算通过。</p></div>
+</header>
+<div class="toolbar"><div class="toolbar-inner">
+ <div class="controls"><button class="remaining" id="remaining" aria-pressed="false">只看未完成</button><select id="group" aria-label="按此前九组场景筛选"><option value="">全部场景组</option></select><input id="search" type="search" placeholder="搜索编号、场景或结果" aria-label="搜索用例"><button class="reset" id="reset">重置</button></div>
+ <nav class="jump" aria-label="跳到流程用例"><a href="#cases-A">A 进入应用</a><a href="#cases-B">B 同步选择</a><a href="#cases-C">C 首次同步</a><a href="#cases-D">D 日常同步</a><a href="#cases-E">E 跨流程与边界</a></nav>
+</div></div>
+<main>
+ <details class="mapping"><summary>此前“剩余 9 组”，分别对应哪些用例？</summary><p>点一组查看对应的未完成用例。部分组横跨多个流程；它们不会重复增加用例总数。第 9 组也列明原图已有的删除保护边界，未擅自执行删除。</p><div class="group-grid" id="groups"></div></details>
+ <p class="count" id="count" aria-live="polite"></p><div id="cases"></div>
+ <div class="empty" id="empty" hidden>没有符合当前筛选的用例。</div>
+ <aside class="footnotes">
+  <h3>如何读这些状态</h3>
+  <p><b>通过</b>只覆盖该用例列出的功能断言；已记录的文案、头像、布局等优化仍待处理。<b>部分覆盖</b>有观察证据，但不足以代表整个场景通过。</p>
+  <p>目前两个隔离目录属于同一物理设备。空目录恢复与两份记忆合并已测，不等于真实双设备同步已测；Windows 也未验收。</p>
+  <p>旧数据迁移指升级后的本地数据归入账号。设置里的“迁移记忆”（导入其他 AI 数据）属于其他模块，不计入本轮。</p>
+  <p>“立即同步”按用户决定跳过；不据此跳过自动同步。关闭同步的问题保留待修复，后续测试通过不会把它自动关闭。</p>
+  <p>故事是否播放取决于本机状态，新人资格与奖励取决于账号状态。空目录可播放 returning 故事，不应重复首任务引导或奖励。</p>
+ </aside>
+</main>
+<footer>依据本轮人工操作与本地核验记录整理。流程说明和验收状态分开维护 · <a href="./index.html">横向流程图</a> · <a href="../">返回图集</a></footer>
+<script>
+const statusNames={passed:'通过',partial:'部分覆盖',failed:'失败待复测',todo:'未覆盖',skipped:'跳过'};
+const groupNames={g1:'老用户升级与旧数据认领',g2:'老账号首次选择同步',g3:'onboarding 分支与交互',g4:'只选择云端记忆',g5:'日常自动同步与真实双设备',g6:'账号切换',g7:'异常、中断与恢复',g8:'「看见」内容同步',g9:'数据限制与删除保护边界'};
+const sections={A:{title:'进入应用',flow:'entry',sub:'原图 A：登录、旧数据归属、故事与首任务。'},B:{title:'同步选择',flow:'switch',sub:'原图 B：默认状态、首次询问、关闭与重新开启。'},C:{title:'首次同步',flow:'initial',sub:'原图 C：空数据、候选选择、单份使用与多份合并。'},D:{title:'日常同步',flow:'daily',sub:'原图 D：相对上次同步，本机与云端分别有哪些变化。'},E:{title:'跨流程与边界',flow:null,sub:'展开原图边界说明与同步范围；不新增其他 AI 导入模块。'}};
+// IDs are stable. Edit the result and status here when a case is executed again.
+const cases=[
+ {id:'A01',title:'新账号完成新人主线',status:'passed',branch:'A：全新账号 + 空环境',steps:'注册登录 → 故事 → 首任务 → 查看成果 → 创建建议定时任务。',expect:'首任务正常完成，成果可播放，定时任务按修改后的时间创建一次。',result:'用户确认歌曲能播放、时间修改正常；定时任务创建成功且仅一项。文案、布局和自动打开详情的优化另记，功能通过不代表这些优化已完成。',evidence:'12-04 用户人工确认及任务列表核对'},
+ {id:'A02',title:'已完成新人引导的账号进入空目录',status:'passed',branch:'A：账号已完成，本机未看故事',steps:'同账号在新的隔离目录登录。',expect:'可播放 returning 故事；不重复首任务引导或新人奖励。',result:'空目录播放故事是预期。账号 completed / rewardClaimed 状态保留，未重新进入新人首任务流程。',evidence:'空环境恢复记录'},
+ {id:'A03',title:'升级后认领旧本地数据',status:'todo',group:'g1',branch:'A：有待认领旧数据',steps:'用真实旧版本数据布局升级，登录后确认归属。',expect:'先完成数据归属搬迁，再进入后续流程；聊天、记忆及交付物完整保留。',result:'当前使用新账号与隔离目录，未执行真实旧数据升级。'},
+ {id:'A04',title:'旧数据认领前发现账号不对',status:'todo',group:'g1',branch:'A：旧数据归属边界',steps:'在归属确认前切换到正确账号，再确认。',expect:'旧数据不提前归入错误账号，不串账号。',result:'尚未构造旧数据认领场景。'},
+ {id:'A05',title:'旧数据搬迁失败或中断后恢复',status:'todo',group:'g1',branch:'A：搬迁边界',steps:'搬迁发生可控失败或中断后，重启或重试。',expect:'明确提示等待或失败；恢复完整，不把未搬完的数据呈现为空历史。',result:'未测试。'},
+ {id:'A06',title:'新人资格过期或不适用',status:'todo',group:'g3',branch:'A：跳过新人任务分支',steps:'使用资格已过期或不适用的账号登录。',expect:'按资格进入正常使用，不重复领取新人奖励；故事播放与资格分开判断。',result:'已完成账号的空目录分支见 A02；过期／不适用分支未单独验收。'},
+ {id:'A07',title:'onboarding 未结束时遇到同步弹窗',status:'todo',group:'g3',branch:'A × B：同步打断新人引导',steps:'在故事或首任务尚未完成时触发同步选择，结束后返回。',expect:'引导和聊天进度不丢、不重复，奖励不重复发放。',result:'现有同步测试在新人主线结束后执行，未覆盖中途打断。'},
+ {id:'B01',title:'新注册账号默认开启同步',status:'passed',branch:'B：已开启',steps:'新注册账号登录后打开设置。',expect:'同步默认开启；不能仅凭开关开启认定已有上传。',result:'默认开启已确认；实际首个记忆版本的上传另见 C02。'},
+ {id:'B02',title:'老账号未选择同步：等待期与触发时机',status:'todo',group:'g2',branch:'B：从未选择 → 等待期',steps:'使用从未决定同步的老账号，在等待期前后触发启动、切回或联网检查。',expect:'按此构建的等待规则询问；主动设置可提前进入。',result:'没有使用真正未选择同步的老账号验收；新账号开关操作不能替代。'},
+ {id:'B03',title:'老账号首次询问：选择开始同步',status:'todo',group:'g2',branch:'B：从未选择 → 开启',steps:'在首次询问中选择开始同步。',expect:'账号记录开启，并按记忆情况进入对应流程。',result:'当前已测试的重新开启，不等于老账号首次选择。'},
+ {id:'B04',title:'老账号首次询问：选择暂不同步',status:'todo',group:'g2',branch:'B：从未选择 → 暂不同步',steps:'在首次询问中选择暂不同步，之后重启。',expect:'账号记录关闭，不反复询问，本地数据保留。',result:'尚未测试该入口；重开流程返回后暂不同步的失败见 B08。'},
+ {id:'B05',title:'取消关闭同步',status:'passed',branch:'B：关闭确认 → 取消',steps:'点击关闭开关，在确认弹窗里取消。',expect:'开关仍然开启。',result:'用户确认取消后开关仍开启；此条通过范围仅为取消行为。'},
+ {id:'B06',title:'两边一致时确认关闭同步',status:'passed',branch:'B：已开启 → 关闭',steps:'本机与云端一致时关闭同步。',expect:'设置显示关闭，本地内容和已有云版本均保留。',result:'本机 4 个记忆文件哈希未变，云端 v1 保留；仅覆盖两边一致的情况。'},
+ {id:'B07',title:'云端更新后关闭同步：本地内容保护',status:'failed',branch:'B：关闭同步的数据保护边界',steps:'本机保留旧版记忆、云端已有不同内容，手动确认关闭同步。',expect:'关闭同步不能删除或覆盖丢失本地已有内容。',result:'用户手动复现：一个本地 QA 文件消失，另一个文件的追加文字丢失。关闭操作触发下载。已反馈研发；本轮为同机隔离目录及人工恢复前置状态，真实双设备影响待核实。',evidence:'12-07 手动复测；cloud-sync-disable-local-memory-loss'},
+ {id:'B08',title:'返回后选择暂不同步',status:'failed',branch:'B × C：选择记忆 → 返回 → 暂不同步',steps:'重开同步进入选择页，返回后选择暂不同步。',expect:'开关恢复关闭；本场景不显示“这台电脑尚未同步”。',result:'实际仍开启，并显示该提示；本地文件未变。已归入已有 #7109 待办。',evidence:'12-07 手动验证；47108123514-mac-1'},
+ {id:'B09',title:'关闭期间修改，再重新开启',status:'passed',branch:'B：关闭 → 本机新增 → 重开',steps:'关闭时追加 QA 记忆，再开启；只选本机并确认。',expect:'关闭期间不上传，重开后可选择本机，新增内容保留并上传。',result:'观察期间云端 v1 未变；确认后生成 v2，与本机 4 个文件一致。不代表已覆盖关闭期间所有后台调度。'},
+ {id:'B10',title:'账号同步开关在其他电脑跟随',status:'partial',group:'g5',branch:'B：账号级选择',steps:'一台电脑更改开关，另一台重新读取状态。',expect:'另一台读取后跟随账号状态，离线时不假定立即更新。',result:'仅在同物理设备的两个隔离目录验证了重新打开设置后的跟随；真实另一台电脑未测。'},
+ {id:'C01',title:'两边为空或内容已一致',status:'passed',branch:'C：无需搬运',steps:'只有默认空模板时启动；同步后无变化再开启或重启。',expect:'空模板不产生首个云版本；一致时不重复生成版本。',result:'默认模板时 latest=null 是预期；无变化重新开启、合并后重启均未重复上传。'},
+ {id:'C02',title:'云端为空，上传本机非空记忆',status:'passed',branch:'C：只有本机有记忆',steps:'准备一条明确标注的 QA 记忆，正常启动应用。',expect:'自动完成首次上传，云端内容与本机相同。',result:'生成 v1，4/4 文件哈希一致；使用人工准备的记忆，未代替聊天到记忆整理链路验收。'},
+ {id:'C03',title:'本机为空，恢复唯一云端版本',status:'passed',branch:'C：空本机 → 下载',steps:'同账号登录全新隔离目录。',expect:'自动下载账号记忆，内容完整。',result:'v1 的 4/4 文件恢复且哈希一致；这是同机空目录恢复，不是真实双设备验收。'},
+ {id:'C04',title:'选择页、详情与返回保护',status:'passed',branch:'C：查看／勾选 → 二次确认',steps:'取消全部勾选；只选本机，查看详情、返回及重新选择。',expect:'全不选不能确认；详情与返回保留选择，确认前不改数据。',result:'默认全选、全不选禁用、详情可见、返回保留选项均通过，11 个受检文件未变化。'},
+ {id:'C05',title:'只选择本机记忆',status:'passed',branch:'C：单份使用 → 本机',steps:'只选本机，二次确认并完成。',expect:'使用本机内容并上传，本地新增内容保留。',result:'已生成 v2 / v3，逐文件与本机核对一致。'},
+ {id:'C06',title:'只选择云端记忆',status:'todo',group:'g4',branch:'C：单份使用 → 云端',steps:'在有候选选择的场景只选云端并确认。',expect:'选择生效，同时检查本地独有内容的保护是否满足红线。',result:'尚未执行。空目录自动下载 C03 不能代替；先明确独有本地内容的处理预期再构造。'},
+ {id:'C07',title:'本机与账号记忆同时选择并合并',status:'passed',branch:'C：多份合并',steps:'两份保持勾选，二次确认并等待同步完成。',expect:'两边独有内容均保留，合并结果上传成功。',result:'本机原有 5 个文件逐字节不变；云端独有内容合入，仅标题整理。结果共 7 文件，云端 v5 与本机 7/7 一致。',evidence:'12-07 用户确认；本地及云端逐文件核验'},
+ {id:'C08',title:'合并完成后正常重启',status:'passed',branch:'C：成功后的持久化',steps:'正常退出同一实例，再启动。',expect:'不重复选择或新人引导；同步开启，数据保留，无重复版本。',result:'7/7 文件未变；直接进入聊天，同步开启，云端仍 v5，无设备同步错误。'},
+ {id:'C09',title:'旧版云端副本参与候选选择',status:'todo',group:'g2',branch:'C：1.x 旧副本边界',steps:'准备旧版云记忆副本，包括多个来源及本机自己的副本。',expect:'正确呈现需要取舍的候选，避免本机旧副本无意义重复；空本机也可能需要选择。',result:'当前账号没有旧版上传链，尚未覆盖。'},
+ {id:'C10',title:'选择页打开后云端版本发生变化',status:'partial',group:'g7',branch:'C：候选过期',steps:'候选展示后云端更新，再确认旧选择。',expect:'拒绝失效选择并保留本地内容，明确刷新或重新选择。',result:'观察到拒绝旧版本并保留 37 个受检文件；随后重新规划并退出流程。此次同设备后台上传干扰了场景，完整交互仍需受控复测。'},
+ {id:'D01',title:'仅本机变化：自动整理并上传',status:'partial',group:'g5',branch:'D：只有本机变了',steps:'真实聊天形成记忆，经过正常整理／自动同步触发，再检查云端。',expect:'新内容保留并上传；不是每条聊天立即成为记忆。',result:'观察到启动补跑上传；尚未完成“聊天 → 整理 → 上传 → 另一台读取”的完整验收。'},
+ {id:'D02',title:'仅云端变化：自动下载更新',status:'todo',group:'g5',branch:'D：只有云端变了',steps:'另一台更新后，本机在日常自动同步中获取。',expect:'获得新内容并保护本地数据。',result:'空目录下载、关闭时下载都不代表日常自动下载用例已通过。'},
+ {id:'D03',title:'两边都变化：日常合并',status:'todo',group:'g5',branch:'D：两边都变了',steps:'两台电脑分别修改，随后自动整理与同步。',expect:'正确合并两边变化，保留本地内容。',result:'C07 是首次选择时合并，不等于日常三方合并已验收。'},
+ {id:'D04',title:'两边无变化：自动同步不产生新版本',status:'partial',group:'g5',branch:'D：两边都没变',steps:'数据不变，经过一次正常自动同步周期。',expect:'不重复生成版本，无无意义合并。',result:'重新开启及重启未增版本已测；完整自动同步周期未单独验收。'},
+ {id:'D05',title:'“立即同步”按钮',status:'skipped',branch:'D：主动同步入口',steps:'原计划点击立即同步。',expect:'不执行此用例。',result:'用户明确该按钮将移除、同步频率将增加，决定跳过。自动同步仍需验收。'},
+ {id:'E01',title:'真正两台电脑：同步与占用等待',status:'todo',group:'g5',branch:'B／C／D：跨设备',steps:'同账号在两台独立设备使用，并覆盖另一台同步或本机整理时的等待。',expect:'内容与账号选择正确跟随；并发不会产生部分结果或丢数据。',result:'两个隔离目录共用物理设备身份；不作为独立双设备证据。'},
+ {id:'E02',title:'切账号后数据与新人状态隔离',status:'todo',group:'g6',branch:'D 边界：账号切换',steps:'同一安装环境切到另一账号，再切回。',expect:'历史、记忆、同步选择和新人状态不串账号，本地数据保留。',result:'尚未测试。'},
+ {id:'E03',title:'断网或云端不可达，联网后恢复',status:'todo',group:'g7',branch:'D 边界：离线',steps:'同步前后断网或使测试实例无法访问云端，再恢复连接。',expect:'不丢本地数据、不凭空改变开关；原因明确，可恢复。',result:'尚未进行受控故障验证。'},
+ {id:'E04',title:'初始化或合并中退出，再启动',status:'todo',group:'g7',branch:'D 边界：中断恢复',steps:'在上传／下载／合并尚未结束时退出，再启动。',expect:'恢复或重试，不传播半完成结果，本地内容不丢。',result:'C08 只测试完成后重启，不能代替中途退出。'},
+ {id:'E05',title:'合并失败后重试或改选单份',status:'todo',group:'g7',branch:'C 失败分支',steps:'构造可控合并失败，再重试或返回改选。',expect:'失败原因可见，旧内容保留，后续操作能恢复。',result:'尚未测试；候选过期 C10 不等同于模型合并失败。'},
+ {id:'E06',title:'数据量或文件数量超限',status:'todo',group:'g9',branch:'C 边界：大小／数量',steps:'使用隔离测试数据触发此构建的上传限制。',expect:'明确说明原因，不上传不完整数据，不删除本地内容。',result:'尚未构造超限数据；阈值在执行前按目标构建核对。'},
+ {id:'E07',title:'不兼容文件名或符号链接',status:'todo',group:'g9',branch:'C 边界：文件兼容',steps:'准备受控异常文件，尝试同步。',expect:'明确阻止或处理异常，保留原数据；Windows 兼容性另需实机核验。',result:'尚未测试。'},
+ {id:'E08',title:'「看见」内容的云同步',status:'todo',group:'g8',branch:'原图同步范围',steps:'验证内容、阅读／收藏等实际支持的状态在同步开启、关闭与恢复时的表现。',expect:'按本构建实际同步范围验收，与记忆同步结果分开记录。',result:'界面出现过内容，但没有专门完成同步验证；具体数据项执行前再核实。'},
+ {id:'E09',title:'删除云端数据前的导出与取消保护',status:'todo',group:'g9',branch:'D 边界：删除云端数据',steps:'在专用可丢弃测试数据中检查导出取消或失败时是否阻止删除。',expect:'取消／导出失败不得继续删除，本地内容必须保留。',result:'原流程图已有此边界，前次“9组”清单没有展开。尚未执行删除，需单独准备可丢弃环境。'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let filter='all';
+const unfinished=c=>['todo','partial','failed'].includes(c.status);
+const summary=[['all','全部用例'],...Object.entries(statusNames)];
+document.getElementById('stats').innerHTML=summary.map(([s,label])=>`<button class="stat" data-status="${s}" aria-pressed="${s==='all'}"><strong>${cases.filter(c=>s==='all'||c.status===s).length}</strong>${label}</button>`).join('');
+document.getElementById('group').innerHTML+=Object.entries(groupNames).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+document.getElementById('groups').innerHTML=Object.entries(groupNames).map(([k,v],i)=>{const matches=cases.filter(c=>c.group===k&&unfinished(c));return `<button class="group-button" data-group="${k}">${i+1}. ${esc(v)}<small>${matches.map(c=>c.id).join(' · ')} · ${matches.length} 项未完成</small></button>`}).join('');
+function caseMarkup(c){return `<details class="case" data-status="${c.status}" id="${c.id}"${c.status==='failed'?' open':''}><summary><span class="case-id">${c.id}</span><span class="case-title">${esc(c.title)}<small>${esc(c.branch)}</small></span><span class="badge ${c.status}">${statusNames[c.status]}</span></summary><div class="detail"><div><h4>怎么测</h4><p>${esc(c.steps)}</p></div><div><h4>预期</h4><p>${esc(c.expect)}</p></div><div class="result"><h4>本轮记录／未测原因</h4><p>${esc(c.result)}</p>${c.evidence?`<p class="evidence">依据：${esc(c.evidence)}</p>`:''}</div></div></details>`}
+function render(){const group=document.getElementById('group').value;const q=document.getElementById('search').value.trim().toLowerCase();const visible=cases.filter(c=>(filter==='all'||(filter==='remaining'?unfinished(c):c.status===filter))&&(!group||c.group===group)&&(!q||Object.values(c).join(' ').toLowerCase().includes(q)));document.getElementById('cases').innerHTML=Object.entries(sections).map(([k,s])=>{const rows=visible.filter(c=>c.id.startsWith(k));if(!rows.length)return '';return `<section class="section" id="cases-${k}"><div class="section-head"><div><h2>${k} · ${s.title}</h2><p>${s.sub} 当前显示 ${rows.length} 项。</p></div>${s.flow?`<a href="./index.html#${s.flow}">对应流程 ↗</a>`:''}</div>${rows.map(caseMarkup).join('')}</section>`}).join('');document.getElementById('count').textContent=`显示 ${visible.length} / ${cases.length} 项。未完成 = 未覆盖 + 部分覆盖 + 失败待复测；跳过不算通过。`;document.getElementById('empty').hidden=visible.length!==0;document.querySelectorAll('.stat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.status===filter));document.getElementById('remaining').setAttribute('aria-pressed',filter==='remaining');}
+document.querySelectorAll('.stat').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.status;render()}));
+document.getElementById('remaining').addEventListener('click',()=>{filter=filter==='remaining'?'all':'remaining';render()});
+document.getElementById('group').addEventListener('change',render);document.getElementById('search').addEventListener('input',render);
+document.getElementById('reset').addEventListener('click',()=>{filter='all';document.getElementById('group').value='';document.getElementById('search').value='';render()});
+document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('group').value=b.dataset.group;document.getElementById('search').value='';filter='remaining';render();document.getElementById('count').scrollIntoView()}));
+function revealHash(){const id=location.hash.slice(1);if(!id)return;if(!document.getElementById(id)){filter='all';document.getElementById('group').value='';document.getElementById('search').value='';render()}const target=document.getElementById(id);if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView()}}
+window.addEventListener('hashchange',revealHash);render();revealHash();
+</script>
+</body>
+</html>
