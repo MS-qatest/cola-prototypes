@@ -43,7 +43,7 @@ const html=`<!doctype html>
 <tr><td>看见与删除</td><td>四类内容、空／多页、补传、标记冲突、时刻合并、旧数据修订、导出失败／旧快照／删除未知</td><td>E08–E09、F01–F11、G01–G07</td></tr>
 <tr><td>删除后恢复</td><td>软删除／已物理删除、备份写回、分批、临时／明确拒绝、补发、跨设备、混合版本与已知限制</td><td>H01–H19</td></tr>
 <tr><td>跨平台／资源</td><td>真实独立设备、Mac ↔ Windows、Unicode／保留名、特殊文件、低性能、小窗口、账号与设备共享资源</td><td>E01、E07、E10–E11、E17–E18、E22</td></tr>
-</tbody></table></div><p>A–G 客户端基线为 <code>${catalog.audit.sha}</code>；H 组对应 #7141 的 <code>${catalog.audit.supplements[0].sha}</code>。529 生产等待期为 1 小时，staging 为 10 分钟；未知起点时不提前询问。生产后端可独立发布，执行时另记录实际环境。删除入口仅针对云端觉知、洞见、心迹，不删除全部记忆或值得记住的时刻。H17／H18 为 PR 已确认的已知限制；H11 的明确拒绝分支需单独记录本机内容可见性，不能误套临时失败预期。</p><div class="audit-links" id="sources"></div></details>
+</tbody></table></div><p>A–G 客户端基线为 <code>${catalog.audit.sha}</code>；H 组对应 #7141 的 <code>${catalog.audit.supplements[0].sha}</code>。529 生产等待期为 1 小时，staging 为 10 分钟；未知起点时不提前询问。生产后端可独立发布，执行时另记录实际环境。删除入口仅针对云端觉知、洞见、心迹，不删除全部记忆或值得记住的时刻。H17／H18 为 PR 已确认的已知限制；H11 为代码已确认、人工待验证的 bug：上传失败时本地内容仍必须可见；明确拒绝也不能例外，不能按已知限制放行。</p><div class="audit-links" id="sources"></div></details>
 <p class="count" id="count" aria-live="polite"></p><div id="cases"></div><div class="empty" id="empty" hidden>没有符合当前筛选的用例。</div>
 <aside class="footnotes"><h3>范围与验收限制</h3><p>覆盖旧数据归入账号、账号云同步、记忆与看见数据及 onboarding 交互。其他 AI 的“迁移记忆”导入不在本轮；“立即同步”按钮计划移除，本轮跳过。聊天、项目、插件凭据和交付物不因记忆同步而宣称已跨设备同步。</p><p>两个隔离目录仍可能是同一设备身份；不能替代真实双设备。账号级数据应隔离，但共享输出目录、插件程序文件等设备资源不要求随账号清空。历史通过仅限当时实际核对的断言，细化后的执行表需要重新填写。</p><p>平台无法构造某异常文件时，写明不适用或请求负责人提供支持的测试环境；不能为了通过而强改产品状态。测试数据、日志和备份按负责人约定保留，不自动删除。</p></aside>
 </main><footer>维护数据：<a href="./case-catalog.json" download>下载完整用例目录 JSON</a> · <a href="./index.html">横向流程图</a> · <a href="../">返回图集</a></footer>
