@@ -12,13 +12,6 @@
         --muted: #64756e;
         --border: #dee5e1;
         --green: #286a50;
-        --soft: #edf5ef;
-        --blue: #27526b;
-        --ice: #edf4f8;
-        --amber: #8d6027;
-        --sand: #fff6e6;
-        --red: #8e2626;
-        --rose: #fdf1f1;
       }
       * {
         box-sizing: border-box;
@@ -37,7 +30,7 @@
       header,
       main,
       footer {
-        max-width: 1660px;
+        max-width: 1780px;
         margin: auto;
         padding-left: 28px;
         padding-right: 28px;
@@ -81,20 +74,35 @@
       svg {
         display: block;
         width: 100%;
-        min-width: 1320px;
+        min-width: 1420px;
         height: auto;
       }
-      .node-title {
-        font-size: 13.5px;
+      /* 主线大节点 */
+      .main-title {
+        font-size: 16px;
         font-weight: 700;
-        fill: #1f332c;
+        fill: #183028;
       }
-      .node-sub {
-        font-size: 11px;
-        fill: #64756e;
+      .main-sub {
+        font-size: 12.5px;
+        fill: #4f685e;
+      }
+      /* 支线小节点 */
+      .sub-title {
+        font-size: 12.5px;
+        font-weight: 600;
+        fill: #24332e;
+      }
+      .sub-desc {
+        font-size: 10.5px;
+        fill: #6c7a74;
       }
       .sec-label {
-        font-size: 12px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .branch-label {
+        font-size: 11.5px;
         font-weight: 700;
       }
       .pill-text {
@@ -125,183 +133,176 @@
 
     <main>
       <div class="canvas">
-        <svg viewBox="0 0 1620 375" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 1900 380" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64756e" />
+            <marker id="arr-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#286a50" />
             </marker>
-            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#27526b" />
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#3a627a" />
             </marker>
-            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8e2626" />
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#9a3434" />
             </marker>
-            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8d6027" />
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#946224" />
             </marker>
           </defs>
 
-          <!-- ==================== 单行主干线：一、封版与准备 + 二、内测与阶梯放量 ==================== -->
-          <text x="24" y="26" class="sec-label" fill="#64756e">一、封版与准备</text>
-          <text x="698" y="26" class="sec-label" fill="#27526b">二、内测与阶梯放量（每次扩量前核对：更新源 · PostHog · Sentry · 5xx · 用户群）</text>
+          <!-- ==================== 单行主干线（统一绿色主线样式，大尺寸节点） ==================== -->
+          <text x="28" y="26" class="sec-label" fill="#286a50">一、封版与准备</text>
+          <text x="788" y="26" class="sec-label" fill="#286a50">二、内测与阶梯放量（每次扩量前核对：更新源 · PostHog · Sentry · 5xx · 用户群）</text>
 
-          <!-- 1. 切分支 -->
-          <rect x="24" y="53" width="142" height="64" rx="10" fill="#f8faf9" stroke="#cad6cf" stroke-width="1.5" />
-          <text x="95" y="80" text-anchor="middle" class="node-title">切出 release-&lt;ver&gt;</text>
-          <text x="95" y="99" text-anchor="middle" class="node-sub">main 继续正常合入</text>
+          <!-- 灰度期范围虚线框（仅圈出 0% ~ 50% 范围，不换节点底色） -->
+          <rect x="778" y="40" width="718" height="108" rx="14" fill="none" stroke="#9db8ab" stroke-width="1.5" stroke-dasharray="6 5" />
 
-          <line x1="166" y1="85" x2="182" y2="85" stroke="#64756e" stroke-width="1.6" marker-end="url(#arr)" />
+          <!-- N1 -->
+          <rect x="28" y="52" width="164" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="110" y="88" text-anchor="middle" class="main-title">切出 release-&lt;ver&gt;</text>
+          <text x="110" y="112" text-anchor="middle" class="main-sub">main 继续正常合入</text>
 
-          <!-- 2. 打包 & 集成测试 -->
-          <rect x="186" y="53" width="144" height="64" rx="10" fill="#edf4f8" stroke="#a6c4d6" stroke-width="1.6" />
-          <text x="258" y="80" text-anchor="middle" class="node-title" fill="#27526b">build &amp; 集成测试</text>
-          <text x="258" y="99" text-anchor="middle" class="node-sub">验证打包分支候选包</text>
+          <line x1="192" y1="94" x2="210" y2="94" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
 
-          <line x1="330" y1="85" x2="346" y2="85" stroke="#64756e" stroke-width="1.6" marker-end="url(#arr)" />
+          <!-- N2 -->
+          <rect x="214" y="52" width="164" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="296" y="88" text-anchor="middle" class="main-title">build &amp; 集成测试</text>
+          <text x="296" y="112" text-anchor="middle" class="main-sub">验证打包分支候选包</text>
 
-          <!-- 3. 前置核对 -->
-          <rect x="350" y="53" width="144" height="64" rx="10" fill="#f8faf9" stroke="#cad6cf" stroke-width="1.5" />
-          <text x="422" y="80" text-anchor="middle" class="node-title">发布前置核对</text>
-          <text x="422" y="99" text-anchor="middle" class="node-sub">盘点 · 后端 · 多语言</text>
+          <line x1="378" y1="94" x2="396" y2="94" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
 
-          <line x1="494" y1="85" x2="510" y2="85" stroke="#64756e" stroke-width="1.6" marker-end="url(#arr)" />
+          <!-- N3 -->
+          <rect x="400" y="52" width="164" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="482" y="88" text-anchor="middle" class="main-title">发布前置核对</text>
+          <text x="482" y="112" text-anchor="middle" class="main-sub">盘点 · 后端 · 多语言</text>
 
-          <!-- 4. 破坏性更新评估 -->
-          <rect x="514" y="53" width="156" height="64" rx="10" fill="#edf4f8" stroke="#b5cfde" stroke-width="1.5" />
-          <text x="592" y="80" text-anchor="middle" class="node-title" fill="#27526b">破坏性更新评估</text>
-          <text x="592" y="99" text-anchor="middle" class="node-sub">无:100%切官网 / 有:20%切</text>
+          <line x1="564" y1="94" x2="582" y2="94" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
 
-          <line x1="670" y1="85" x2="696" y2="85" stroke="#64756e" stroke-width="1.6" marker-end="url(#arr)" />
+          <!-- N4 -->
+          <rect x="586" y="52" width="174" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="673" y="88" text-anchor="middle" class="main-title">破坏性更新评估</text>
+          <text x="673" y="112" text-anchor="middle" class="main-sub">无:100%切官网 / 有:20%切</text>
 
-          <!-- 灰度期虚线范围框（0% ~ 50%） -->
-          <rect x="690" y="42" width="592" height="86" rx="12" fill="#f4f8fb" stroke="#c3d7e4" stroke-width="1.4" stroke-dasharray="5 4" />
+          <line x1="760" y1="94" x2="784" y2="94" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
 
-          <!-- 5. publish 0% -->
-          <rect x="700" y="53" width="128" height="64" rx="10" fill="#ffffff" stroke="#b5cfde" stroke-width="1.5" />
-          <text x="764" y="80" text-anchor="middle" class="node-title">publish 0%</text>
-          <text x="764" y="99" text-anchor="middle" class="node-sub">公司内测</text>
+          <!-- N5 -->
+          <rect x="788" y="52" width="156" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="866" y="88" text-anchor="middle" class="main-title">publish 0%</text>
+          <text x="866" y="112" text-anchor="middle" class="main-sub">公司内测</text>
 
-          <line x1="828" y1="85" x2="844" y2="85" stroke="#64756e" stroke-width="1.6" marker-end="url(#arr)" />
+          <line x1="944" y1="94" x2="962" y2="94" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
 
-          <!-- 6. 0% 白名单 -->
-          <rect x="848" y="53" width="128" height="64" rx="10" fill="#ffffff" stroke="#b5cfde" stroke-width="1.5" />
-          <text x="912" y="80" text-anchor="middle" class="node-title">0% 白名单</text>
-          <text x="912" y="99" text-anchor="middle" class="node-sub">外部种子用户</text>
+          <!-- N6 -->
+          <rect x="966" y="52" width="156" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="1044" y="88" text-anchor="middle" class="main-title">0% 白名单</text>
+          <text x="1044" y="112" text-anchor="middle" class="main-sub">外部种子用户</text>
 
-          <line x1="976" y1="85" x2="992" y2="85" stroke="#64756e" stroke-width="1.6" marker-end="url(#arr)" />
+          <line x1="1122" y1="94" x2="1140" y2="94" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
 
-          <!-- 7. set 20% -->
-          <rect x="996" y="53" width="128" height="64" rx="10" fill="#edf4f8" stroke="#9ec0d4" stroke-width="1.5" />
-          <text x="1060" y="80" text-anchor="middle" class="node-title">set 20%</text>
-          <text x="1060" y="99" text-anchor="middle" class="node-sub">观察 ≥ 3h</text>
+          <!-- N7 -->
+          <rect x="1144" y="52" width="156" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="1222" y="88" text-anchor="middle" class="main-title">set 20%</text>
+          <text x="1222" y="112" text-anchor="middle" class="main-sub">观察 ≥ 3h</text>
 
-          <line x1="1124" y1="85" x2="1140" y2="85" stroke="#64756e" stroke-width="1.6" marker-end="url(#arr)" />
+          <line x1="1300" y1="94" x2="1318" y2="94" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
 
-          <!-- 8. set 50% -->
-          <rect x="1144" y="53" width="128" height="64" rx="10" fill="#edf4f8" stroke="#9ec0d4" stroke-width="1.5" />
-          <text x="1208" y="80" text-anchor="middle" class="node-title">set 50%</text>
-          <text x="1208" y="99" text-anchor="middle" class="node-sub">观察 ≥ 2h</text>
+          <!-- N8 -->
+          <rect x="1322" y="52" width="164" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="1404" y="88" text-anchor="middle" class="main-title">set 50%</text>
+          <text x="1404" y="112" text-anchor="middle" class="main-sub">观察 ≥ 2h</text>
 
-          <line x1="1272" y1="85" x2="1298" y2="85" stroke="#64756e" stroke-width="1.6" marker-end="url(#arr)" />
+          <line x1="1486" y1="94" x2="1510" y2="94" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
 
-          <!-- 9. set 100% -->
-          <rect x="1302" y="53" width="138" height="64" rx="10" fill="#edf5ef" stroke="#9cc8ad" stroke-width="1.8" />
-          <text x="1371" y="80" text-anchor="middle" class="node-title" fill="#286a50">set 100% 全量</text>
-          <text x="1371" y="99" text-anchor="middle" class="node-sub">切 stable 与官网</text>
+          <!-- N9 -->
+          <rect x="1514" y="52" width="170" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="1599" y="88" text-anchor="middle" class="main-title">set 100% 全量</text>
+          <text x="1599" y="112" text-anchor="middle" class="main-sub">切 stable 与官网</text>
 
-          <line x1="1440" y1="85" x2="1456" y2="85" stroke="#64756e" stroke-width="1.6" marker-end="url(#arr)" />
+          <line x1="1684" y1="94" x2="1702" y2="94" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
 
-          <!-- 10. 合回 main -->
-          <rect x="1460" y="53" width="136" height="64" rx="10" fill="#edf5ef" stroke="#9cc8ad" stroke-width="1.5" />
-          <text x="1528" y="80" text-anchor="middle" class="node-title" fill="#286a50">合回 main</text>
-          <text x="1528" y="99" text-anchor="middle" class="node-sub">必须 merge commit</text>
+          <!-- N10 -->
+          <rect x="1706" y="52" width="166" height="84" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
+          <text x="1789" y="88" text-anchor="middle" class="main-title">合回 main</text>
+          <text x="1789" y="112" text-anchor="middle" class="main-sub">必须 merge commit</text>
 
-          <!-- ==================== 下排左：封版后 Bug 修复（研发操作展开） ==================== -->
-          <line x1="225" y1="117" x2="225" y2="192" stroke="#27526b" stroke-width="1.6" marker-end="url(#arr-blue)" />
-          <rect x="167" y="148" width="116" height="24" rx="12" fill="#edf4f8" stroke="#b5cfde" />
-          <text x="225" y="164" text-anchor="middle" class="pill-text" fill="#27526b">测试发现 Bug</text>
+          <!-- ==================== 下排支线左：封版后 Bug 修复（小号辅助尺寸） ==================== -->
+          <line x1="254" y1="136" x2="254" y2="218" stroke="#3a627a" stroke-width="1.4" marker-end="url(#arr-blue)" />
+          <rect x="198" y="168" width="112" height="22" rx="11" fill="#f4f8fa" stroke="#c3d6e2" />
+          <text x="254" y="183" text-anchor="middle" class="pill-text" fill="#3a627a">测试发现 Bug</text>
 
-          <path d="M 466 198 L 466 134 L 302 134 L 302 122" fill="none" stroke="#27526b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-blue)" />
-          <rect x="404" y="148" width="124" height="24" rx="12" fill="#edf4f8" stroke="#b5cfde" />
-          <text x="466" y="164" text-anchor="middle" class="pill-text" fill="#27526b">重新 build 复测</text>
+          <path d="M 522 224 L 522 156 L 340 156 L 340 141" fill="none" stroke="#3a627a" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-blue)" />
+          <rect x="462" y="168" width="120" height="22" rx="11" fill="#f4f8fa" stroke="#c3d6e2" />
+          <text x="522" y="183" text-anchor="middle" class="pill-text" fill="#3a627a">重新 build 复测</text>
 
-          <rect x="24" y="198" width="536" height="154" rx="12" fill="#f3f8fb" stroke="#b5cfde" stroke-width="1.5" />
-          <text x="40" y="224" class="sec-label" fill="#27526b">封版后 Bug 修复（研发怎么提代码）</text>
+          <rect x="28" y="224" width="600" height="134" rx="11" fill="#f6f9fb" stroke="#c9dae5" stroke-width="1.2" />
+          <text x="44" y="247" class="branch-label" fill="#3a627a">支线：封版后 Bug 修复（研发怎么提代码）</text>
 
-          <!-- Dev 1 -->
-          <rect x="40" y="240" width="156" height="58" rx="9" fill="#ffffff" stroke="#b5cfde" />
-          <text x="118" y="265" text-anchor="middle" class="node-title">1. 基于打包分支拉代码</text>
-          <text x="118" y="283" text-anchor="middle" class="node-sub">从 release-&lt;ver&gt; 切出</text>
+          <rect x="44" y="260" width="172" height="48" rx="8" fill="#ffffff" stroke="#c9dae5" />
+          <text x="130" y="281" text-anchor="middle" class="sub-title">1. 基于打包分支拉代码</text>
+          <text x="130" y="297" text-anchor="middle" class="sub-desc">从 release-&lt;ver&gt; 切出</text>
 
-          <line x1="196" y1="269" x2="210" y2="269" stroke="#27526b" stroke-width="1.5" marker-end="url(#arr-blue)" />
+          <line x1="216" y1="284" x2="234" y2="284" stroke="#3a627a" stroke-width="1.3" marker-end="url(#arr-blue)" />
 
-          <!-- Dev 2 -->
-          <rect x="214" y="240" width="156" height="58" rx="9" fill="#ffffff" stroke="#b5cfde" />
-          <text x="292" y="265" text-anchor="middle" class="node-title">2. PR 提给打包分支</text>
-          <text x="292" y="283" text-anchor="middle" class="node-sub">目标选 release-&lt;ver&gt;</text>
+          <rect x="238" y="260" width="172" height="48" rx="8" fill="#ffffff" stroke="#c9dae5" />
+          <text x="324" y="281" text-anchor="middle" class="sub-title">2. PR 提给打包分支</text>
+          <text x="324" y="297" text-anchor="middle" class="sub-desc">目标选 release-&lt;ver&gt;</text>
 
-          <line x1="370" y1="269" x2="384" y2="269" stroke="#27526b" stroke-width="1.5" marker-end="url(#arr-blue)" />
+          <line x1="410" y1="284" x2="428" y2="284" stroke="#3a627a" stroke-width="1.3" marker-end="url(#arr-blue)" />
 
-          <!-- Dev 3 -->
-          <rect x="388" y="240" width="156" height="58" rx="9" fill="#ffffff" stroke="#b5cfde" />
-          <text x="466" y="265" text-anchor="middle" class="node-title">3. 无需再往 main 提</text>
-          <text x="466" y="283" text-anchor="middle" class="node-sub">100% 后统一合回 main</text>
+          <rect x="432" y="260" width="180" height="48" rx="8" fill="#ffffff" stroke="#c9dae5" />
+          <text x="522" y="281" text-anchor="middle" class="sub-title">3. 无需再往 main 提</text>
+          <text x="522" y="297" text-anchor="middle" class="sub-desc">100% 后统一合回 main</text>
 
-          <text x="40" y="328" class="node-sub" fill="#27526b">注：不进本版本的新需求，照常基于 main 提 PR 合入 main，互不影响</text>
+          <text x="44" y="336" class="sub-desc" fill="#4a6c82">注：不进本版本的新需求，照常基于 main 提 PR 合入 main，互不影响</text>
 
-          <!-- ==================== 下排中：灰度期同版本 Hotfix ==================== -->
-          <line x1="838" y1="128" x2="838" y2="192" stroke="#8e2626" stroke-width="1.6" marker-end="url(#arr-red)" />
-          <rect x="770" y="148" width="136" height="24" rx="12" fill="#fdf1f1" stroke="#e7b8b8" />
-          <text x="838" y="164" text-anchor="middle" class="pill-text" fill="#8e2626">灰度期出 P0 / P1</text>
+          <!-- ==================== 下排支线中：灰度期同版本 Hotfix ==================== -->
+          <line x1="955" y1="148" x2="955" y2="218" stroke="#9a3434" stroke-width="1.4" marker-end="url(#arr-red)" />
+          <rect x="890" y="170" width="130" height="22" rx="11" fill="#fdf4f4" stroke="#e6c3c3" />
+          <text x="955" y="185" text-anchor="middle" class="pill-text" fill="#9a3434">灰度期出 P0 / P1</text>
 
-          <line x1="1208" y1="198" x2="1208" y2="134" stroke="#8e2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-red)" />
-          <rect x="1144" y="148" width="128" height="24" rx="12" fill="#fdf1f1" stroke="#e7b8b8" />
-          <text x="1208" y="164" text-anchor="middle" class="pill-text" fill="#8e2626">回到灰度观察</text>
+          <line x1="1404" y1="224" x2="1404" y2="153" stroke="#9a3434" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-red)" />
+          <rect x="1342" y="170" width="124" height="22" rx="11" fill="#fdf4f4" stroke="#e6c3c3" />
+          <text x="1404" y="185" text-anchor="middle" class="pill-text" fill="#9a3434">回到灰度观察</text>
 
-          <rect x="580" y="198" width="702" height="154" rx="12" fill="#fdf1f1" stroke="#e7b8b8" stroke-width="1.5" />
-          <text x="598" y="224" class="sec-label" fill="#8e2626">灰度期 Hotfix（不升版本号，只升 buildNumber）</text>
+          <rect x="716" y="224" width="780" height="134" rx="11" fill="#fdf5f5" stroke="#e6c5c5" stroke-width="1.2" />
+          <text x="732" y="247" class="branch-label" fill="#9a3434">支线：灰度期 Hotfix（不升版本号，只升 buildNumber）</text>
 
-          <!-- HF 1 -->
-          <rect x="598" y="240" width="146" height="58" rx="9" fill="#ffffff" stroke="#e7b8b8" />
-          <text x="671" y="265" text-anchor="middle" class="node-title">1. withdraw</text>
-          <text x="671" y="283" text-anchor="middle" class="node-sub">撤回坏 build</text>
+          <rect x="732" y="260" width="166" height="48" rx="8" fill="#ffffff" stroke="#e6c5c5" />
+          <text x="815" y="281" text-anchor="middle" class="sub-title">1. withdraw</text>
+          <text x="815" y="297" text-anchor="middle" class="sub-desc">撤回坏 build</text>
 
-          <line x1="744" y1="269" x2="762" y2="269" stroke="#8e2626" stroke-width="1.5" marker-end="url(#arr-red)" />
+          <line x1="898" y1="284" x2="916" y2="284" stroke="#9a3434" stroke-width="1.3" marker-end="url(#arr-red)" />
 
-          <!-- HF 2 -->
-          <rect x="766" y="240" width="156" height="58" rx="9" fill="#ffffff" stroke="#e7b8b8" />
-          <text x="844" y="265" text-anchor="middle" class="node-title">2. 打包分支修包</text>
-          <text x="844" y="283" text-anchor="middle" class="node-sub">原版本号打新 build</text>
+          <rect x="920" y="260" width="176" height="48" rx="8" fill="#ffffff" stroke="#e6c5c5" />
+          <text x="1008" y="281" text-anchor="middle" class="sub-title">2. 打包分支修包</text>
+          <text x="1008" y="297" text-anchor="middle" class="sub-desc">原版本号打新 build</text>
 
-          <line x1="922" y1="269" x2="940" y2="269" stroke="#8e2626" stroke-width="1.5" marker-end="url(#arr-red)" />
+          <line x1="1096" y1="284" x2="1114" y2="284" stroke="#9a3434" stroke-width="1.3" marker-end="url(#arr-red)" />
 
-          <!-- HF 3 -->
-          <rect x="944" y="240" width="156" height="58" rx="9" fill="#ffffff" stroke="#e7b8b8" />
-          <text x="1022" y="265" text-anchor="middle" class="node-title">3. 标问题版本</text>
-          <text x="1022" y="283" text-anchor="middle" class="node-sub">先配 exact 旧 build</text>
+          <rect x="1118" y="260" width="176" height="48" rx="8" fill="#ffffff" stroke="#e6c5c5" />
+          <text x="1206" y="281" text-anchor="middle" class="sub-title">3. 标问题版本</text>
+          <text x="1206" y="297" text-anchor="middle" class="sub-desc">先配 exact 旧 build</text>
 
-          <line x1="1100" y1="269" x2="1118" y2="269" stroke="#8e2626" stroke-width="1.5" marker-end="url(#arr-red)" />
+          <line x1="1294" y1="284" x2="1312" y2="284" stroke="#9a3434" stroke-width="1.3" marker-end="url(#arr-red)" />
 
-          <!-- HF 4 -->
-          <rect x="1122" y="240" width="144" height="58" rx="9" fill="#ffffff" stroke="#e7b8b8" />
-          <text x="1194" y="265" text-anchor="middle" class="node-title">4. 同版本重发</text>
-          <text x="1194" y="283" text-anchor="middle" class="node-sub">必填灰度比例</text>
+          <rect x="1316" y="260" width="164" height="48" rx="8" fill="#ffffff" stroke="#e6c5c5" />
+          <text x="1398" y="281" text-anchor="middle" class="sub-title">4. 同版本重发</text>
+          <text x="1398" y="297" text-anchor="middle" class="sub-desc">必填灰度比例</text>
 
-          <text x="598" y="328" class="node-sub" fill="#8e2626">群内先回消息、禁 @全员 ｜ 无破坏性更新可引导官网下旧版，有破坏性更新禁降级</text>
+          <text x="732" y="336" class="sub-desc" fill="#9a3434">群内先回消息、禁 @全员 ｜ 无破坏性更新可引导官网下旧版，有破坏性更新禁降级</text>
 
-          <!-- ==================== 下排右：100% 全量后 Hotfix ==================== -->
-          <line x1="1371" y1="117" x2="1371" y2="192" stroke="#8d6027" stroke-width="1.6" marker-end="url(#arr-amber)" />
-          <rect x="1308" y="148" width="126" height="24" rx="12" fill="#fff6e6" stroke="#e3cda8" />
-          <text x="1371" y="164" text-anchor="middle" class="pill-text" fill="#8d6027">全量后出问题</text>
+          <!-- ==================== 下排支线右：100% 全量后 Hotfix ==================== -->
+          <line x1="1599" y1="136" x2="1599" y2="218" stroke="#946224" stroke-width="1.4" marker-end="url(#arr-amber)" />
+          <rect x="1538" y="168" width="122" height="22" rx="11" fill="#fef8ee" stroke="#e5cfa8" />
+          <text x="1599" y="183" text-anchor="middle" class="pill-text" fill="#946224">全量后出问题</text>
 
-          <rect x="1302" y="198" width="294" height="154" rx="12" fill="#fff6e6" stroke="#e3cda8" stroke-width="1.5" />
-          <text x="1318" y="224" class="sec-label" fill="#8d6027">全量后紧急修复（升小版本号）</text>
+          <rect x="1514" y="224" width="358" height="134" rx="11" fill="#fef8ee" stroke="#e5cfa8" stroke-width="1.2" />
+          <text x="1530" y="247" class="branch-label" fill="#946224">支线：全量后紧急修复（升小版本号）</text>
 
-          <rect x="1318" y="240" width="262" height="58" rx="9" fill="#ffffff" stroke="#e3cda8" />
-          <text x="1449" y="265" text-anchor="middle" class="node-title">切新分支（如 release-1.6.1）</text>
-          <text x="1449" y="283" text-anchor="middle" class="node-sub">无灰度 hotfix 从 tag 切 / 有从旧分支切</text>
+          <rect x="1530" y="260" width="326" height="48" rx="8" fill="#ffffff" stroke="#e5cfa8" />
+          <text x="1693" y="281" text-anchor="middle" class="sub-title">切新分支（如 release-1.6.1）</text>
+          <text x="1693" y="297" text-anchor="middle" class="sub-desc">无灰度 hotfix 从 tag 切 / 有从旧分支切</text>
 
-          <text x="1449" y="328" text-anchor="middle" class="node-sub" fill="#8d6027">禁从 main 切 → 走标准上线流程</text>
+          <text x="1693" y="336" text-anchor="middle" class="sub-desc" fill="#946224">禁从 main 切 → 走标准上线流程</text>
         </svg>
       </div>
     </main>
