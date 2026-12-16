@@ -3,224 +3,206 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Cola 桌面端封版分流、内测、阶梯放量与灰度期止血流程图。" />
-    <title>Cola · 桌面端发版流程图</title>
+    <meta name="description" content="Cola 桌面端发版分支图。从 main 封版、公司内测、0% 灰度发布后解锁，到全量发布及紧急修复。" />
+    <title>Cola · 桌面端上线与应急流程</title>
     <style>
       :root {
-        --bg: #f4f6f7;
-        --ink: #243d35;
-        --muted: #64756e;
-        --border: #dee5e1;
-        --green: #286a50;
+        color: #182f2a;
+        background: #f2f6f4;
+        font: 16px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-variant-numeric: tabular-nums;
+        --green: #087455;
+        --purple: #6942bd;
+        --rust: #b44528;
+        --muted: #536961;
+        --line: #dce6e0;
       }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font:
-          16px/1.6 -apple-system,
-          BlinkMacSystemFont,
-          "PingFang SC",
-          "Microsoft YaHei",
-          sans-serif;
-      }
-      header,
-      main,
-      footer {
-        max-width: 1420px;
-        margin: auto;
-        padding-left: 28px;
-        padding-right: 28px;
-      }
-      header {
-        padding-top: 36px;
-        padding-bottom: 18px;
-      }
-      .eyebrow {
-        font-size: 12px;
-        color: var(--muted);
-        letter-spacing: 2px;
-      }
-      .badge {
-        display: inline-block;
-        padding: 3px 9px;
-        background: #e5eee8;
-        border-radius: 5px;
-        margin-left: 8px;
-        letter-spacing: 0;
-      }
-      h1 {
-        font-size: 30px;
-        line-height: 1.3;
-        letter-spacing: -0.5px;
-        margin: 10px 0 6px;
-      }
-      .intro {
-        color: var(--muted);
-        font-size: 14.5px;
-        margin: 0;
-      }
+      * { box-sizing: border-box; }
+      body, h1, p { margin: 0; }
+      body { padding: clamp(16px, 3vw, 52px) 2vw; }
+      main, footer { max-width: 1450px; margin: auto; }
       .canvas {
-        background: #fff;
-        border: 1px solid var(--border);
-        border-radius: 15px;
-        padding: 24px 20px;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: 0 8px 28px #18392c06;
+        padding: clamp(18px, 2.5vw, 38px);
       }
-      svg {
-        display: block;
-        width: 100%;
-        min-width: 1120px;
-        height: auto;
+      header, footer, .meta { display: flex; align-items: center; }
+      header, footer { justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+      .brand { font-size: 13px; color: var(--green); font-weight: 700; letter-spacing: 1.4px; }
+      h1 { font-size: clamp(23px, 2.1vw, 32px); line-height: 1.35; margin-top: 5px; }
+      .meta { gap: 7px; color: var(--muted); font-size: 14px; }
+      .diagram { margin: 20px 0 0; overflow-x: auto; overscroll-behavior-x: contain; }
+      .diagram:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .diagram svg { display: block; width: 100%; height: auto; min-width: 990px; }
+      .scroll-hint { display: none; }
+      svg { fill: currentColor; }
+      .green { color: var(--green); }
+      .purple { color: var(--purple); }
+      .time { font-size: 17px; font-weight: 600; }
+      .stage { font-size: 22px; font-weight: 700; }
+      .detail { font-size: 16px; fill: var(--muted); }
+      .label { font-size: 18px; font-weight: 650; }
+      .mono { font-family: "SFMono-Regular", Consolas, monospace; }
+      .lane { font-size: 17px; font-weight: 600; }
+      .rail { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+      .notes { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 10px; }
+      .notes p { display: flex; align-items: baseline; gap: 16px; color: var(--muted); font-size: 15px; }
+      .notes strong { color: #243f35; flex: 0 0 90px; }
+      .notes .alert { color: var(--rust); }
+      footer { padding: 16px 4px; color: var(--muted); font-size: 13px; }
+      a { color: var(--green); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      @media screen and (max-width: 1090px) {
+        .scroll-hint { display: block; margin-top: 12px; font-size: 13px; color: var(--muted); }
+        .diagram { margin-top: 0; }
       }
-      .main-title {
-        font-size: 16px;
-        font-weight: 700;
-        fill: #183028;
+      @media screen and (max-width: 650px) {
+        .canvas { border-radius: 12px; }
+        .notes p { flex-direction: column; gap: 3px; font-size: 14px; }
+        .notes strong { flex: auto; }
+        .diagram { margin-inline: -12px; }
       }
-      .main-sub {
-        font-size: 12.5px;
-        fill: #4f685e;
-      }
-      .pr-title {
-        font-size: 15px;
-        font-weight: 700;
-        fill: #183028;
-      }
-      .pr-sub {
-        font-size: 12px;
-        fill: #4f685e;
-      }
-      .alert-title {
-        font-size: 15px;
-        font-weight: 700;
-        fill: #8e2626;
-      }
-      .alert-sub {
-        font-size: 12px;
-        fill: #9e4747;
-      }
-      .sec-label {
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .pill-text {
-        font-size: 11px;
-        font-weight: 600;
-      }
-      footer {
-        padding-top: 20px;
-        padding-bottom: 36px;
-        font-size: 13px;
-        color: var(--muted);
-      }
-      footer a {
-        color: var(--green);
-        text-decoration: none;
-      }
-      footer a:hover {
-        text-decoration: underline;
+      @media print {
+        @page { size: A4 landscape; margin: 8mm; }
+        body { padding: 0; print-color-adjust: exact; }
+        .diagram svg { min-width: 0; }
+        footer { display: none; }
       }
     </style>
   </head>
   <body>
-    <header>
-      <div class="eyebrow">COLA · 桌面端发版 SOP <span class="badge">常规周三发版</span></div>
-      <h1>桌面端发版流程图</h1>
-      <p class="intro">封版切分支后的双轨 PR 去向（main vs release-&lt;ver&gt;）、内测与灰度全量链路。</p>
-    </header>
-
-    <main>
-      <div class="canvas">
-        <svg viewBox="0 0 1360 336" xmlns="http://www.w3.org/2000/svg">
+    <main class="canvas">
+      <header>
+        <div>
+          <div class="brand">COLA · 桌面端发版 SOP</div>
+          <h1>桌面端上线与应急流程</h1>
+        </div>
+        <p class="meta">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="rail" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+          </svg>
+          中小版本 · 北京时间 · 国际版灰度
+        </p>
+      </header>
+      <p class="scroll-hint">左右滑动查看完整分支图 →</p>
+      <figure class="diagram" tabindex="0" aria-label="桌面端发版分支图">
+        <svg viewBox="0 0 1360 341" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">main 分支的封版、解锁与修复流程</title>
+          <desc id="diagram-desc">封版前由 QA 复核本版 PR，确认问题后反馈研发修复。周二 10:30 封版，18:00 公司内测，封版期间所有 PR 须由 Shuo 批准。周三 10:30 向外部白名单发布 0% 灰度后解锁。12:00、15:00、17:00 依次放量到 20%、50%、100%。</desc>
           <defs>
-            <marker id="arr-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#286a50" />
-            </marker>
-            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#9a3434" />
-            </marker>
+            <g id="milestone">
+              <circle r="13" fill="white"/>
+              <circle r="9" fill="white" stroke="currentColor" stroke-width="4"/>
+            </g>
+            <g id="commit">
+              <circle r="6" fill="white" stroke="currentColor" stroke-width="3"/>
+            </g>
+            <g id="lock-body">
+              <circle r="30" fill="white"/>
+              <circle r="25"/>
+              <rect x="-10" y="-2" width="20" height="15" rx="3" fill="white"/>
+              <path d="M0 4v4" class="rail" stroke-width="3"/>
+            </g>
           </defs>
 
-          <!-- 区域标题 -->
-          <text x="32" y="24" class="sec-label" fill="#286a50">封版双轨 PR 分流、内测与灰度放量</text>
+          <!-- The shaded interval ends at the actual 0% publication. -->
+          <path d="M346 154H718" class="rail purple" stroke-width="35" opacity=".085"/>
+          <g text-anchor="middle">
+            <g transform="translate(160 0)">
+              <text class="time green" y="39">封版前</text>
+              <text class="stage" y="74">PR Review</text>
+              <text class="detail" y="103">QA 复核本版 PR</text>
+            </g>
+            <g transform="translate(346 0)" class="purple">
+              <text class="time" y="39">周二 10:30</text>
+              <text class="stage" y="74">封版</text>
+              <text class="detail" y="103">main 打包与集成测试</text>
+            </g>
+            <g transform="translate(532 0)" class="purple">
+              <text class="time" y="39">周二 18:00</text>
+              <text class="stage" y="74">公司内测</text>
+              <text class="detail" y="103">仅限内部固定账号</text>
+            </g>
+            <g transform="translate(718 0)" class="green">
+              <text class="time" y="39">周三 10:30</text>
+              <text class="stage" y="74">0% 外部白名单</text>
+              <text class="detail" y="103">发布后解锁 main</text>
+            </g>
+            <g transform="translate(896 0)">
+              <text class="time green" y="39">周三 12:00</text>
+              <text class="stage" y="74">20% 灰度</text>
+              <text class="detail" y="103">无 P0/P1 再放量</text>
+            </g>
+            <g transform="translate(1074 0)">
+              <text class="time green" y="39">周三 15:00</text>
+              <text class="stage" y="74">50% 扩量</text>
+              <text class="detail" y="103">至少观察 2 小时</text>
+            </g>
+            <g transform="translate(1252 0)">
+              <text class="time green" y="39">周三 17:00</text>
+              <text class="stage" y="74">100% 全量</text>
+              <text class="detail" y="103">核对官网包与 stable</text>
+            </g>
+          </g>
 
-          <!-- 起点：封版切分支 -->
-          <rect x="32" y="86" width="184" height="76" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
-          <text x="124" y="118" text-anchor="middle" class="main-title">封版切分支</text>
-          <text x="124" y="142" text-anchor="middle" class="main-sub">main 切出 release-&lt;ver&gt;</text>
+          <!-- Only fixes during the freeze need the approval loop. -->
+          <g class="purple">
+            <path d="M384 154C384 186 404 181 404 211V243Q404 269 430 269H634Q660 269 660 243V211C660 181 680 186 680 165" class="rail" stroke-width="3"/>
+            <path d="M672 175L680 159L687 175Z"/>
+            <path d="M526 262l8 7-8 7" class="rail" stroke-width="3"/>
+            <use href="#commit" x="450" y="269"/>
+            <use href="#commit" x="614" y="269"/>
+          </g>
 
-          <!-- 分叉线：一分为二（上轨 main / 下轨 release-<ver>） -->
-          <line x1="216" y1="124" x2="240" y2="124" stroke="#286a50" stroke-width="2.2" />
-          <path d="M 240 124 L 240 76 L 264 76" fill="none" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
-          <path d="M 240 124 L 240 168 L 264 168" fill="none" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
+          <!-- main remains one continuous branch. -->
+          <g class="green">
+            <path d="M108 154H1342" class="rail" stroke-width="6"/>
+            <path d="M1335 143L1356 154L1335 165Z"/>
+            <rect x="5" y="134" width="106" height="40" rx="20" fill="#e4f5ed"/>
+            <g class="rail" stroke-width="2">
+              <circle cx="26" cy="147" r="3"/><circle cx="26" cy="161" r="3"/><circle cx="38" cy="148" r="3"/>
+              <path d="M26 150v8m0-1c6 0 12-1 12-6"/>
+            </g>
+            <text x="50" y="161" class="mono" font-size="20" font-weight="700">main</text>
+            <use href="#milestone" x="160" y="154"/>
+            <use href="#milestone" x="896" y="154"/>
+            <use href="#milestone" x="1074" y="154"/>
+            <use href="#milestone" x="1252" y="154"/>
+          </g>
+          <g class="purple">
+            <path d="M346 154H718" class="rail" stroke-width="8"/>
+            <use href="#milestone" x="532" y="154"/>
+            <use href="#lock-body" x="346" y="154"/>
+            <path d="M339 152v-5a7 7 0 0 1 14 0v5" stroke="white" stroke-width="3" fill="none"/>
+          </g>
+          <g class="green">
+            <use href="#lock-body" x="718" y="154"/>
+            <path d="M711 152v-6a7 7 0 0 1 14 0" stroke="white" stroke-linecap="round" stroke-width="3" fill="none"/>
+          </g>
 
-          <!-- 【上主轨：main 分支】 -->
-          <rect x="268" y="42" width="482" height="68" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
-          <text x="509" y="72" text-anchor="middle" class="main-title">main 分支：非本版需求 PR → 照常合入 main</text>
-          <text x="509" y="94" text-anchor="middle" class="main-sub">封版后 main 持续开放，直接进入下个版本</text>
-
-          <!-- 【下主轨：release-<ver> 打包分支】 -->
-          <!-- 集成测试 -->
-          <rect x="268" y="130" width="224" height="76" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
-          <text x="380" y="162" text-anchor="middle" class="main-title">集成测试</text>
-          <text x="380" y="186" text-anchor="middle" class="main-sub">基于 release-&lt;ver&gt; 打包测试</text>
-
-          <line x1="492" y1="168" x2="522" y2="168" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
-
-          <!-- 0% 内测 -->
-          <rect x="526" y="130" width="224" height="76" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
-          <text x="638" y="162" text-anchor="middle" class="main-title">0% 内测</text>
-          <text x="638" y="186" text-anchor="middle" class="main-sub">公司内测 → 0% 外部白名单</text>
-
-          <line x1="750" y1="168" x2="780" y2="168" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
-
-          <!-- 灰度放量 -->
-          <rect x="784" y="130" width="264" height="76" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
-          <text x="916" y="162" text-anchor="middle" class="main-title">灰度放量 20%→50%→100%</text>
-          <text x="916" y="186" text-anchor="middle" class="main-sub">每档核对监控 · 100% 切官网</text>
-
-          <line x1="1048" y1="168" x2="1078" y2="168" stroke="#286a50" stroke-width="2.2" marker-end="url(#arr-main)" />
-
-          <!-- 100% 后合回 main -->
-          <rect x="1082" y="130" width="246" height="76" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
-          <text x="1205" y="162" text-anchor="middle" class="main-title">100% 后合回 main</text>
-          <text x="1205" y="186" text-anchor="middle" class="main-sub">release-&lt;ver&gt; 用 merge commit 合回</text>
-
-          <!-- 【下层左：集成测试 & 0% 内测期 本版修复 PR 去向】 -->
-          <rect x="268" y="248" width="482" height="68" rx="12" fill="#edf5ef" stroke="#6aa586" stroke-width="2" />
-          <text x="509" y="277" text-anchor="middle" class="pr-title">本版修复 PR（集成测试 / 内测期）→ 合入 release-&lt;ver&gt;</text>
-          <text x="509" y="300" text-anchor="middle" class="pr-sub" style="font-weight:600;fill:#183028">⚠️ 从 release-&lt;ver&gt; 拉分支提 PR · 无需再往 main 提</text>
-
-          <!-- 集成测试 ↔ 本版修复 PR -->
-          <line x1="344" y1="206" x2="344" y2="243" stroke="#286a50" stroke-width="1.8" marker-end="url(#arr-main)" />
-          <text x="336" y="230" text-anchor="end" class="pill-text" fill="#286a50">修 Bug</text>
-          <line x1="416" y1="248" x2="416" y2="211" stroke="#286a50" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-main)" />
-          <text x="424" y="230" text-anchor="start" class="pill-text" fill="#286a50">重打复测</text>
-
-          <!-- 0% 内测 ↔ 本版修复 PR -->
-          <line x1="602" y1="206" x2="602" y2="243" stroke="#286a50" stroke-width="1.8" marker-end="url(#arr-main)" />
-          <text x="594" y="230" text-anchor="end" class="pill-text" fill="#286a50">修 Bug</text>
-          <line x1="674" y1="248" x2="674" y2="211" stroke="#286a50" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-main)" />
-          <text x="682" y="230" text-anchor="start" class="pill-text" fill="#286a50">重打复测</text>
-
-          <!-- 【下层右：灰度期异常单节点指路（与上方等宽、与左侧齐平）】 -->
-          <rect x="784" y="248" width="264" height="68" rx="12" fill="#fdf3f3" stroke="#d99b9b" stroke-width="2" />
-          <text x="916" y="278" text-anchor="middle" class="alert-title">withdraw 止血 &amp; 同版本重发</text>
-          <text x="916" y="300" text-anchor="middle" class="alert-sub">不升版本号 · 详见应急与 Hotfix SOP</text>
-
-          <line x1="876" y1="206" x2="876" y2="243" stroke="#9a3434" stroke-width="1.8" marker-end="url(#arr-red)" />
-          <text x="868" y="230" text-anchor="end" class="pill-text" fill="#9a3434">出 P0 / P1</text>
-          <line x1="956" y1="248" x2="956" y2="211" stroke="#9a3434" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-red)" />
-          <text x="964" y="230" text-anchor="start" class="pill-text" fill="#9a3434">重发回灰度</text>
+          <g text-anchor="middle">
+            <text x="160" y="204" class="label green">确认问题后反馈研发修复</text>
+            <text x="160" y="231" class="detail">main 照常合并</text>
+            <text x="532" y="204" class="label purple">所有 PR 须经 Shuo 批准</text>
+            <text x="532" y="231" class="detail">封版前的审批失效</text>
+            <text x="985" y="204" class="label green">main 恢复正常合并</text>
+            <text x="985" y="231" class="detail">后续改动进入下个版本</text>
+            <text x="450" y="305" class="lane purple">向 main 提修复 PR</text>
+            <text x="614" y="305" class="lane purple">合入后打包复测</text>
+          </g>
         </svg>
-      </div>
+      </figure>
+      <aside class="notes" aria-label="应急处理和大版本时间安排">
+        <p><strong class="alert">灰度期修复</strong><span>暂停放量，用 <b>withdraw</b> 撤回问题 Build。从该 Build 对应的提交修复，发布前标定问题版本，保持版本号不变，只递增 Build 号。</span></p>
+        <p><strong>全量后修复</strong><span>从实际全量包对应的提交创建临时分支，紧急修复按新小版本发布。</span></p>
+        <p><strong>大版本安排</strong><span>至少提前 1 周封版，周二 10:30 向外部白名单发布 0% 灰度后解锁 main，观察 1 天。周三按上图时间从 20% 逐步放量至 100%。</span></p>
+      </aside>
     </main>
-
-    <footer>桌面端发版 SOP 流程图 · 更新于 2026-12-11 · <a href="../">← 返回图集</a></footer>
+    <footer>
+      <span>Cola · 桌面端发版 SOP · 2026-12-16</span>
+      <a href="../">返回图集 ↗</a>
+    </footer>
   </body>
 </html>
